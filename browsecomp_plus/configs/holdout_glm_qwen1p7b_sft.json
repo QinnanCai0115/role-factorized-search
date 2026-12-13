@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "benchmark": "BrowseComp-Plus",
+  "prompt_profile": "browsecomp_delegation",
+  "subset_manifest": "data/browsecomp_plus/bcplus_200_ids.json",
+  "dataset_file": "data/browsecomp_plus/bcplus_200.jsonl",
+  "output_root": "outputs/browsecomp_plus_glm53_qwen1p7b_sft_holdout40",
+  "retrieval": {
+    "backend": "official_qwen3_embedding_8b",
+    "index_path": "runtime/indexes/qwen3-embedding-8b/corpus.shard*_of_4.pkl",
+    "url": "http://127.0.0.1:8768/search",
+    "search_top_k": 3,
+    "snippet_max_tokens": 512
+  },
+  "budget": {
+    "main_max_rounds": 5,
+    "sub_max_turns": 2,
+    "max_delegated_queries_per_round": 4,
+    "max_search_calls_per_subtask": 1,
+    "max_parallel_search_calls_per_turn": 1,
+    "delegator_max_tokens": 2048,
+    "executor_max_tokens": 1024,
+    "answer_generator_max_tokens": 512
+  },
+  "decoding": {
+    "delegator_temperature": 0.0,
+    "executor_temperature": 0.0,
+    "answer_generator_temperature": 0.0,
+    "seed": 42
+  },
+  "models": {
+    "glm53_flash": {
+      "model": "glm-5.3-flash",
+      "api_url": "https://open.bigmodel.cn/api/paas/v4",
+      "env_file": ".secrets/glm53.env",
+      "api_key_env_var": "API_KEY",
+      "extra_body": {
+        "thinking": {"type": "enabled"},
+        "reasoning_effort": "low"
+      },
+      "api_timeout": 600
+    },
+    "qwen3_32b": {
+      "model": "Qwen3-32B",
+      "api_url": "http://127.0.0.1:18080/v1",
+      "env_file": "/dev/null",
+      "api_key_env_var": "UNUSED_LOCAL_KEY",
+      "extra_body": {
+        "chat_template_kwargs": {"enable_thinking": false}
+      },
+      "api_timeout": 300
+    },
+    "qwen3_1p7b_sft": {
+      "model": "qwen3_1p7b_policy_sft",
+      "api_url": "http://127.0.0.1:18302/v1",
+      "env_file": "/dev/null",
+      "api_key_env_var": "UNUSED_LOCAL_KEY",
+      "extra_body": {
+        "chat_template_kwargs": {"enable_thinking": false}
+      },
+      "api_timeout": 300
+    },
+    "fixed_answer_generator": {
+      "model": "Qwen3-32B",
+      "api_url": "http://127.0.0.1:18307/v1",
+      "env_file": "/dev/null",
+      "api_key_env_var": "UNUSED_LOCAL_KEY",
+      "extra_body": {
+        "chat_template_kwargs": {"enable_thinking": false}
+      },
+      "api_timeout": 300
+    }
+  },
+  "configs": {
+    "A": {
+      "delegator": "glm53_flash",
+      "executor": "qwen3_32b",
+      "phase": 2,
+      "description": "Frozen holdout: GLM-5.3-Flash delegator, local Qwen3-32B executor"
+    },
+    "B": {
+      "delegator": "qwen3_32b",
+      "executor": "glm53_flash",
+      "phase": 2,
+      "description": "Frozen holdout role swap under the same prompt, retriever, and role budgets"
+    },
+    "C": {
+      "delegator": "glm53_flash",
+      "executor": "glm53_flash",
+      "phase": 2,
+      "description": "Frozen holdout: GLM-5.3-Flash delegator and GLM-5.3-Flash executor"
+    },
+    "D": {
+      "delegator": "glm53_flash",
+      "executor": "qwen3_1p7b_sft",
+      "phase": 2,
+      "description": "Frozen holdout: GLM-5.3-Flash delegator, Qwen3-1.7B-SFT executor"
+    }
+  },
+  "statistics": {
+    "bootstrap_resamples": 10000,
+    "bootstrap_seed": 42,
+    "comparisons": [["A", "B"], ["A", "C"], ["B", "C"], ["A", "D"], ["C", "D"]]
+  }
+}

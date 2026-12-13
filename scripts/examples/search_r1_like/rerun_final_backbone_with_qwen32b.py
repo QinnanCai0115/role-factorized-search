@@ -218,6 +218,48 @@ def process_one(row: dict[str, Any], args: argparse.Namespace) -> dict[str, Any]
         error = f"{type(exc).__name__}: {exc}"
 
     final_answer = extract_backbone_final_answer(response_text) or ""
+    # A local chat model can occasionally ignore the final-round instruction and
+    # emit one more search request.  Retry that formatting failure once with the
+    # invalid response in context; this is a transport/parser recovery and does
+    # not expose the gold answer to the model.
+    if not final_answer and error is None and re.search(r"<search>.*?</search>", response_text, flags=re.S | re.I):
+        retry_messages = messages + [
+            {"role": "assistant", "content": response_text},
+            {
+                "role": "user",
+                "content": (
+                    "The previous response is invalid because this is the final round: "
+                    "do not search again. Using only the evidence already in the conversation, "
+                    "output exactly <final answer>...</final answer>."
+                ),
+            },
+        ]
+        try:
+            api_started = time.perf_counter()
+            retry_text, retry_raw_response = call_chat_completion(
+                messages=retry_messages,
+                api_url=args.api_url,
+                api_key=args.api_key,
+                model=args.model,
+                timeout=args.api_timeout,
+                max_retries=args.api_max_retries,
+                temperature=args.temperature,
+                max_tokens=args.max_tokens,
+                no_proxy=args.no_proxy,
+                extra_body=parse_extra_body(args.extra_body_json),
+                retry_on_empty_content=True,
+            )
+            call_usage = add_api_response_usage(usage, retry_raw_response, args.model)
+            api_stats.append({
+                "stage": "qwen32b_final_backbone_format_retry",
+                "model": args.model,
+                "elapsed_seconds": round_seconds(time.perf_counter() - api_started),
+                "usage": call_usage,
+            })
+            response_text = retry_text
+            final_answer = extract_backbone_final_answer(response_text) or ""
+        except Exception as exc:
+            error = f"format retry failed: {type(exc).__name__}: {exc}"
     if not final_answer and response_text.strip() and not re.search(r"<search>.*?</search>", response_text, flags=re.S | re.I):
         final_answer = response_text.strip()
     final_em, final_f1, targets = compute_final_scores(final_answer, row.get("ground_truth"))

@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "benchmark": "BrowseComp-Plus",
+  "subset_manifest": "data/browsecomp_plus/bcplus_200_ids.json",
+  "dataset_file": "data/browsecomp_plus/bcplus_200.jsonl",
+  "output_root": "outputs/browsecomp_plus_200",
+  "retrieval": {
+    "backend": "official_bm25_index",
+    "index_path": "runtime/indexes/bm25",
+    "url": "http://127.0.0.1:8766/search",
+    "search_top_k": 3,
+    "snippet_max_tokens": 512
+  },
+  "budget": {
+    "main_max_rounds": 4,
+    "sub_max_turns": 4,
+    "max_delegated_queries_per_round": 3,
+    "max_search_calls_per_subtask": 4,
+    "max_parallel_search_calls_per_turn": 1,
+    "delegator_max_tokens": 8192,
+    "executor_max_tokens": 4096,
+    "answer_generator_max_tokens": 512
+  },
+  "decoding": {
+    "delegator_temperature": 0.0,
+    "executor_temperature": 0.2,
+    "answer_generator_temperature": 0.0,
+    "seed": 42
+  },
+  "models": {
+    "qwen3_1p7b": {
+      "model": "Qwen3-1.7B",
+      "api_url": "http://127.0.0.1:18101/v1",
+      "checkpoint": "/ai/cqn/model/Qwen3-1.7B/"
+    },
+    "qwen3_32b": {
+      "model": "Qwen3-32B",
+      "api_url": "http://127.0.0.1:18100/v1",
+      "checkpoint": "/ai/yzx/Models/Qwen3-32B/"
+    },
+    "qwen3_1p7b_sft": {
+      "model": "qwen3_1p7b_policy_sft",
+      "api_url": "http://127.0.0.1:8010/v1",
+      "checkpoint": "/ai/cqn/s3/ckpt/search_subagent_policy_sft/qwen3_1p7b_policy_sft_filtered_em1_1893_20260514_022426/merged_hf_global_step_236"
+    },
+    "frontier_delegator": {
+      "model": "deepseek-reasoner",
+      "api_url": "https://api.deepseek.com/v1",
+      "env_file": ".secrets/deepseek.env"
+    },
+    "frontier_executor": {
+      "model": "deepseek-reasoner",
+      "api_url": "https://api.deepseek.com/v1",
+      "env_file": ".secrets/deepseek.env"
+    },
+    "fixed_answer_generator": {
+      "model": "Qwen3-32B",
+      "api_url": "http://127.0.0.1:18100/v1",
+      "checkpoint": "/ai/yzx/Models/Qwen3-32B/"
+    }
+  },
+  "configs": {
+    "A": {"delegator": "qwen3_1p7b", "executor": "qwen3_1p7b", "phase": 1},
+    "B": {"delegator": "qwen3_32b", "executor": "qwen3_1p7b", "phase": 1},
+    "C": {"delegator": "qwen3_1p7b", "executor": "qwen3_32b", "phase": 1},
+    "D": {"delegator": "qwen3_32b", "executor": "qwen3_32b", "phase": 1},
+    "E": {"delegator": "frontier_delegator", "executor": "qwen3_1p7b_sft", "phase": 2},
+    "F": {"delegator": "frontier_delegator", "executor": "frontier_executor", "phase": 2}
+  },
+  "statistics": {
+    "bootstrap_resamples": 10000,
+    "bootstrap_seed": 42,
+    "comparisons": [["B", "A"], ["C", "A"], ["D", "B"], ["B", "C"], ["E", "F"]]
+  }
+}

@@ -1,0 +1,2841 @@
+{
+  "benchmark": "BrowseComp-Plus",
+  "subset_size": 200,
+  "primary_metric": "official Qwen3-32B judge accuracy",
+  "configs": {
+    "G": {
+      "sample_count": 200,
+      "official_score_percent": 18.0,
+      "normalized_em_percent": 15.5,
+      "official_evidence_recall_percent": 19.771518759018758,
+      "gold_document_recall_percent": 21.2,
+      "mean_search_calls": 6.38,
+      "mean_sub_tokens": 52412.375,
+      "mean_latency_seconds": 443.26700399000003,
+      "p50_latency_seconds": 392.93919400000004,
+      "p95_latency_seconds": 825.1033319999993,
+      "failure_counts": {
+        "NORMAL_INCORRECT": 164
+      },
+      "per_query": {
+        "726": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.5714285714285714,
+          "gold_retrieval_recall": 1.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "637": {
+          "official_correct": true,
+          "em": true,
+          "retrieval_recall": 0.5,
+          "gold_retrieval_recall": 0.6666666666666666,
+          "failure_type": null
+        },
+        "960": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "471": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.8,
+          "gold_retrieval_recall": 1.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "176": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "239": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.16666666666666666,
+          "gold_retrieval_recall": 0.16666666666666666,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "816": {
+          "official_correct": true,
+          "em": true,
+          "retrieval_recall": 0.1111111111111111,
+          "gold_retrieval_recall": 0.5,
+          "failure_type": null
+        },
+        "652": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.2,
+          "gold_retrieval_recall": 0.25,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "1204": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.2,
+          "gold_retrieval_recall": 0.3333333333333333,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "731": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "1144": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "591": {
+          "official_correct": true,
+          "em": true,
+          "retrieval_recall": 0.8333333333333334,
+          "gold_retrieval_recall": 0.75,
+          "failure_type": null
+        },
+        "131": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "833": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "549": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "1044": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "420": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "751": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.2857142857142857,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "796": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "1023": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.125,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "572": {
+          "official_correct": true,
+          "em": true,
+          "retrieval_recall": 0.75,
+          "gold_retrieval_recall": 1.0,
+          "failure_type": null
+        },
+        "105": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.5,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "1203": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "10": {
+          "official_correct": true,
+          "em": true,
+          "retrieval_recall": 0.6,
+          "gold_retrieval_recall": 1.0,
+          "failure_type": null
+        },
+        "655": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 1.0,
+          "gold_retrieval_recall": 1.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "921": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "1176": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "1035": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "611": {
+          "official_correct": true,
+          "em": true,
+          "retrieval_recall": 0.6666666666666666,
+          "gold_retrieval_recall": 1.0,
+          "failure_type": null
+        },
+        "1230": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.5,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "1015": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "484": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.3333333333333333,
+          "gold_retrieval_recall": 1.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "583": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "798": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.1111111111111111,
+          "gold_retrieval_recall": 0.3333333333333333,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "1248": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.7,
+          "gold_retrieval_recall": 0.4,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "1071": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.375,
+          "gold_retrieval_recall": 0.5,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "930": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.2,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "776": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "186": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "192": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "1047": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.2857142857142857,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "61": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 1.0,
+          "gold_retrieval_recall": 1.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "770": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "401": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.25,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "418": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.25,
+          "gold_retrieval_recall": 0.25,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "1150": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "362": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "425": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.1111111111111111,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "354": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "968": {
+          "official_correct": true,
+          "em": true,
+          "retrieval_recall": 0.75,
+          "gold_retrieval_recall": 1.0,
+          "failure_type": null
+        },
+        "221": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "822": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "709": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "481": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "514": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "719": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "1092": {
+          "official_correct": true,
+          "em": false,
+          "retrieval_recall": 1.0,
+          "gold_retrieval_recall": 1.0,
+          "failure_type": null
+        },
+        "1235": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "1055": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "671": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.3333333333333333,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "72": {
+          "official_correct": true,
+          "em": true,
+          "retrieval_recall": 0.6666666666666666,
+          "gold_retrieval_recall": 0.6666666666666666,
+          "failure_type": null
+        },
+        "120": {
+          "official_correct": true,
+          "em": true,
+          "retrieval_recall": 0.3333333333333333,
+          "gold_retrieval_recall": 1.0,
+          "failure_type": null
+        },
+        "923": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "897": {
+          "official_correct": true,
+          "em": true,
+          "retrieval_recall": 0.4444444444444444,
+          "gold_retrieval_recall": 1.0,
+          "failure_type": null
+        },
+        "62": {
+          "official_correct": true,
+          "em": true,
+          "retrieval_recall": 0.09090909090909091,
+          "gold_retrieval_recall": 0.125,
+          "failure_type": null
+        },
+        "711": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "78": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.14285714285714285,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "367": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "389": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "149": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "1117": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.14285714285714285,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "282": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 1.0,
+          "gold_retrieval_recall": 1.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "293": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "1033": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.2,
+          "gold_retrieval_recall": 1.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "1": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.25,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "159": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "261": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.25,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "979": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "905": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "1094": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "627": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.3333333333333333,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "1264": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "538": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.36363636363636365,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "242": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "244": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "337": {
+          "official_correct": true,
+          "em": true,
+          "retrieval_recall": 1.0,
+          "gold_retrieval_recall": 1.0,
+          "failure_type": null
+        },
+        "530": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.5,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "406": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "397": {
+          "official_correct": true,
+          "em": true,
+          "retrieval_recall": 0.5,
+          "gold_retrieval_recall": 1.0,
+          "failure_type": null
+        },
+        "297": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "867": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "631": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.75,
+          "gold_retrieval_recall": 1.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "1210": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "69": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.3333333333333333,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "811": {
+          "official_correct": true,
+          "em": false,
+          "retrieval_recall": 0.4,
+          "gold_retrieval_recall": 0.5,
+          "failure_type": null
+        },
+        "1257": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.2,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "695": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "1043": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "236": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "1041": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "785": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.25,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "1194": {
+          "official_correct": true,
+          "em": true,
+          "retrieval_recall": 0.1,
+          "gold_retrieval_recall": 0.14285714285714285,
+          "failure_type": null
+        },
+        "783": {
+          "official_correct": true,
+          "em": true,
+          "retrieval_recall": 0.3333333333333333,
+          "gold_retrieval_recall": 0.3333333333333333,
+          "failure_type": null
+        },
+        "1158": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "934": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "152": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "23": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "675": {
+          "official_correct": true,
+          "em": true,
+          "retrieval_recall": 0.42857142857142855,
+          "gold_retrieval_recall": 0.25,
+          "failure_type": null
+        },
+        "1252": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.375,
+          "gold_retrieval_recall": 0.5,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "1162": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.3333333333333333,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "1254": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "741": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "537": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "605": {
+          "official_correct": true,
+          "em": true,
+          "retrieval_recall": 0.6666666666666666,
+          "gold_retrieval_recall": 1.0,
+          "failure_type": null
+        },
+        "732": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "809": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.3333333333333333,
+          "gold_retrieval_recall": 0.5,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "1012": {
+          "official_correct": true,
+          "em": true,
+          "retrieval_recall": 0.75,
+          "gold_retrieval_recall": 1.0,
+          "failure_type": null
+        },
+        "951": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "54": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.42857142857142855,
+          "gold_retrieval_recall": 0.3333333333333333,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "501": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.5,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "840": {
+          "official_correct": true,
+          "em": true,
+          "retrieval_recall": 0.4,
+          "gold_retrieval_recall": 0.5,
+          "failure_type": null
+        },
+        "422": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.2,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "1126": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "450": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.2222222222222222,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "682": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "342": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "409": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "36": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "948": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "1222": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.16666666666666666,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "723": {
+          "official_correct": true,
+          "em": true,
+          "retrieval_recall": 0.16666666666666666,
+          "gold_retrieval_recall": 0.5,
+          "failure_type": null
+        },
+        "781": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "174": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.125,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "702": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "662": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "1249": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "1239": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.1111111111111111,
+          "gold_retrieval_recall": 0.14285714285714285,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "761": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "899": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.2,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "962": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.1,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "89": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "6": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "202": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "893": {
+          "official_correct": true,
+          "em": true,
+          "retrieval_recall": 1.0,
+          "gold_retrieval_recall": 1.0,
+          "failure_type": null
+        },
+        "193": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.25,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "724": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "203": {
+          "official_correct": true,
+          "em": true,
+          "retrieval_recall": 0.6666666666666666,
+          "gold_retrieval_recall": 1.0,
+          "failure_type": null
+        },
+        "775": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "875": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "1093": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "568": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "317": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.5,
+          "gold_retrieval_recall": 0.5,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "577": {
+          "official_correct": true,
+          "em": false,
+          "retrieval_recall": 1.0,
+          "gold_retrieval_recall": 1.0,
+          "failure_type": null
+        },
+        "1022": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "548": {
+          "official_correct": true,
+          "em": true,
+          "retrieval_recall": 0.1,
+          "gold_retrieval_recall": 0.125,
+          "failure_type": null
+        },
+        "200": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.16666666666666666,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "915": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "7": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "1085": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "49": {
+          "official_correct": true,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": null
+        },
+        "46": {
+          "official_correct": true,
+          "em": true,
+          "retrieval_recall": 0.8333333333333334,
+          "gold_retrieval_recall": 1.0,
+          "failure_type": null
+        },
+        "678": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "784": {
+          "official_correct": true,
+          "em": true,
+          "retrieval_recall": 1.0,
+          "gold_retrieval_recall": 1.0,
+          "failure_type": null
+        },
+        "534": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "178": {
+          "official_correct": true,
+          "em": true,
+          "retrieval_recall": 0.5,
+          "gold_retrieval_recall": 1.0,
+          "failure_type": null
+        },
+        "502": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "764": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "87": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "1163": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "635": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.75,
+          "gold_retrieval_recall": 1.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "98": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "59": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.2,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "600": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "324": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.1111111111111111,
+          "gold_retrieval_recall": 0.25,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "666": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "470": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "25": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "154": {
+          "official_correct": true,
+          "em": true,
+          "retrieval_recall": 0.3333333333333333,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": null
+        },
+        "140": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.5,
+          "gold_retrieval_recall": 0.5,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "590": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "1057": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "540": {
+          "official_correct": true,
+          "em": false,
+          "retrieval_recall": 0.375,
+          "gold_retrieval_recall": 0.42857142857142855,
+          "failure_type": null
+        },
+        "184": {
+          "official_correct": true,
+          "em": true,
+          "retrieval_recall": 1.0,
+          "gold_retrieval_recall": 1.0,
+          "failure_type": null
+        },
+        "1008": {
+          "official_correct": true,
+          "em": true,
+          "retrieval_recall": 0.5555555555555556,
+          "gold_retrieval_recall": 1.0,
+          "failure_type": null
+        },
+        "153": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.3333333333333333,
+          "gold_retrieval_recall": 1.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "636": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "804": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "986": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.1,
+          "gold_retrieval_recall": 0.16666666666666666,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "815": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "201": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "364": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "805": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "83": {
+          "official_correct": true,
+          "em": true,
+          "retrieval_recall": 0.6666666666666666,
+          "gold_retrieval_recall": 1.0,
+          "failure_type": null
+        },
+        "255": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.5,
+          "gold_retrieval_recall": 1.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "5": {
+          "official_correct": true,
+          "em": true,
+          "retrieval_recall": 0.25,
+          "gold_retrieval_recall": 0.5,
+          "failure_type": null
+        },
+        "486": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "716": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "414": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "869": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "253": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.25,
+          "gold_retrieval_recall": 0.2857142857142857,
+          "failure_type": "NORMAL_INCORRECT"
+        }
+      }
+    },
+    "H": {
+      "sample_count": 200,
+      "official_score_percent": 6.5,
+      "normalized_em_percent": 5.0,
+      "official_evidence_recall_percent": 8.791269841269841,
+      "gold_document_recall_percent": 8.656746031746032,
+      "mean_search_calls": 2.39,
+      "mean_sub_tokens": 13639.6,
+      "mean_latency_seconds": 500.962408745,
+      "p50_latency_seconds": 392.623368,
+      "p95_latency_seconds": 1069.2026093999984,
+      "failure_counts": {
+        "NORMAL_INCORRECT": 187
+      },
+      "per_query": {
+        "726": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.42857142857142855,
+          "gold_retrieval_recall": 0.5,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "637": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.5,
+          "gold_retrieval_recall": 0.6666666666666666,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "960": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "471": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.8,
+          "gold_retrieval_recall": 1.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "176": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.1111111111111111,
+          "gold_retrieval_recall": 0.1111111111111111,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "239": {
+          "official_correct": true,
+          "em": true,
+          "retrieval_recall": 0.6666666666666666,
+          "gold_retrieval_recall": 0.6666666666666666,
+          "failure_type": null
+        },
+        "816": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "652": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "1204": {
+          "official_correct": true,
+          "em": true,
+          "retrieval_recall": 0.6,
+          "gold_retrieval_recall": 0.3333333333333333,
+          "failure_type": null
+        },
+        "731": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "1144": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "591": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "131": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "833": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.4444444444444444,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "549": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "1044": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "420": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "751": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "796": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "1023": {
+          "official_correct": true,
+          "em": true,
+          "retrieval_recall": 0.25,
+          "gold_retrieval_recall": 0.16666666666666666,
+          "failure_type": null
+        },
+        "572": {
+          "official_correct": true,
+          "em": true,
+          "retrieval_recall": 0.75,
+          "gold_retrieval_recall": 1.0,
+          "failure_type": null
+        },
+        "105": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.25,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "1203": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "10": {
+          "official_correct": true,
+          "em": true,
+          "retrieval_recall": 0.6,
+          "gold_retrieval_recall": 1.0,
+          "failure_type": null
+        },
+        "655": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 1.0,
+          "gold_retrieval_recall": 1.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "921": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "1176": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "1035": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.25,
+          "gold_retrieval_recall": 0.2857142857142857,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "611": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.16666666666666666,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "1230": {
+          "official_correct": true,
+          "em": true,
+          "retrieval_recall": 1.0,
+          "gold_retrieval_recall": 1.0,
+          "failure_type": null
+        },
+        "1015": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.14285714285714285,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "484": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.3333333333333333,
+          "gold_retrieval_recall": 1.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "583": {
+          "official_correct": true,
+          "em": true,
+          "retrieval_recall": 1.0,
+          "gold_retrieval_recall": 1.0,
+          "failure_type": null
+        },
+        "798": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "1248": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.2,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "1071": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.25,
+          "gold_retrieval_recall": 0.3333333333333333,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "930": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.2,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "776": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "186": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.5,
+          "gold_retrieval_recall": 0.5,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "192": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.2,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "1047": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.2857142857142857,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "61": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.5,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "770": {
+          "official_correct": true,
+          "em": false,
+          "retrieval_recall": 0.5555555555555556,
+          "gold_retrieval_recall": 0.75,
+          "failure_type": null
+        },
+        "401": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.25,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "418": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "1150": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "362": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "425": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.1111111111111111,
+          "gold_retrieval_recall": 1.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "354": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "968": {
+          "official_correct": true,
+          "em": true,
+          "retrieval_recall": 1.0,
+          "gold_retrieval_recall": 1.0,
+          "failure_type": null
+        },
+        "221": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.3333333333333333,
+          "gold_retrieval_recall": 0.5,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "822": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "709": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.2222222222222222,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "481": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "514": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.5714285714285714,
+          "gold_retrieval_recall": 1.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "719": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "1092": {
+          "official_correct": true,
+          "em": false,
+          "retrieval_recall": 1.0,
+          "gold_retrieval_recall": 1.0,
+          "failure_type": null
+        },
+        "1235": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.1,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "1055": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.2,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "671": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "72": {
+          "official_correct": true,
+          "em": true,
+          "retrieval_recall": 0.5555555555555556,
+          "gold_retrieval_recall": 0.5,
+          "failure_type": null
+        },
+        "120": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.3333333333333333,
+          "gold_retrieval_recall": 1.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "923": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.16666666666666666,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "897": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.4444444444444444,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "62": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "711": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.16666666666666666,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "78": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.14285714285714285,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "367": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "389": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "149": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "1117": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "282": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "293": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "1033": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "1": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "159": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "261": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "979": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "905": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "1094": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "627": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "1264": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "538": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "242": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "244": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "337": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "530": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "406": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "397": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "297": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "867": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "631": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "1210": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "69": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "811": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "1257": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "695": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "1043": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "236": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "1041": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "785": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "1194": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "783": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "1158": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "934": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "152": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "23": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "675": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "1252": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "1162": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "1254": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "741": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "537": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "605": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "732": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "809": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "1012": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "951": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "54": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "501": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "840": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "422": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "1126": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "450": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "682": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "342": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "409": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "36": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "948": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "1222": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "723": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "781": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "174": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "702": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "662": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "1249": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "1239": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "761": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "899": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "962": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "89": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "6": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "202": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "893": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "193": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "724": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "203": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "775": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "875": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "1093": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "568": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "317": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "577": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "1022": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "548": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "200": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "915": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "7": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "1085": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "49": {
+          "official_correct": true,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": null
+        },
+        "46": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "678": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "784": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "534": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "178": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "502": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "764": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "87": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "1163": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "635": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "98": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "59": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "600": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "324": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "666": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "470": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "25": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "154": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "140": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "590": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "1057": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "540": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "184": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "1008": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "153": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "636": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "804": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "986": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "815": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "201": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "364": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "805": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "83": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "255": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "5": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "486": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "716": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "414": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        },
+        "869": {
+          "official_correct": true,
+          "em": true,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": null
+        },
+        "253": {
+          "official_correct": false,
+          "em": false,
+          "retrieval_recall": 0.0,
+          "gold_retrieval_recall": 0.0,
+          "failure_type": "NORMAL_INCORRECT"
+        }
+      }
+    }
+  }
+}

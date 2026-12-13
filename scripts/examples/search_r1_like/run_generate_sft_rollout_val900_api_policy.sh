@@ -30,6 +30,7 @@ RUN_LOG="${RUN_LOG:-$OUT_DIR/run.log}"
 SUMMARY_JSON="${SUMMARY_JSON:-$OUT_DIR/summary.json}"
 
 BACKBONE_ENV_FILE="${BACKBONE_ENV_FILE:-.secrets/deepseek.env}"
+BACKBONE_API_KEY_ENV_VAR="${BACKBONE_API_KEY_ENV_VAR:-BACKBONE_API_KEY}"
 BACKBONE_API_URL="${BACKBONE_API_URL:-https://api.deepseek.com/v1}"
 BACKBONE_MODEL="${BACKBONE_MODEL:-deepseek-reasoner}"
 BACKBONE_JUDGE_ENV_FILE="${BACKBONE_JUDGE_ENV_FILE:-$BACKBONE_ENV_FILE}"
@@ -59,12 +60,14 @@ BACKBONE_TEMPERATURE="${BACKBONE_TEMPERATURE:-0.0}"
 POLICY_MAX_TOKENS="${POLICY_MAX_TOKENS:-4096}"
 BACKBONE_MAX_TOKENS="${BACKBONE_MAX_TOKENS:-4096}"
 BACKBONE_JUDGE_MAX_TOKENS="${BACKBONE_JUDGE_MAX_TOKENS:-16}"
+RUN_BACKBONE_JUDGE="${RUN_BACKBONE_JUDGE:-true}"
 POLICY_EXTRA_BODY_JSON="${POLICY_EXTRA_BODY_JSON:-}"
 NO_PROXY="${NO_PROXY:-true}"
 RESUME="${RESUME:-true}"
 SAVE_RAW_API_RESPONSE="${SAVE_RAW_API_RESPONSE:-false}"
 SAVE_RAW_RETRIEVAL_RESPONSE="${SAVE_RAW_RETRIEVAL_RESPONSE:-false}"
 POLICY_ENABLE_THINKING="${POLICY_ENABLE_THINKING:-false}"
+POLICY_THINKING_FIELD="${POLICY_THINKING_FIELD:-thinking}"
 POLICY_PRESERVE_REASONING_CONTENT="${POLICY_PRESERVE_REASONING_CONTENT:-false}"
 
 mkdir -p "$OUT_DIR"
@@ -96,6 +99,7 @@ ARGS=(
   --output "$POLICY_ROUNDS_JSONL"
   --orchestrator_output "$ORCHESTRATOR_TRACES_JSONL"
   --env_file "$BACKBONE_ENV_FILE"
+  --api_key_env_var "$BACKBONE_API_KEY_ENV_VAR"
   --policy_env_file "$POLICY_ENV_FILE"
   --policy_api_key_env_var "$POLICY_API_KEY_ENV_VAR"
   --backbone_judge_env_file "$BACKBONE_JUDGE_ENV_FILE"
@@ -130,7 +134,7 @@ ARGS=(
 if [ "$POLICY_ENABLE_THINKING" = "true" ]; then
   ARGS+=(
     --policy_enable_thinking
-    --policy_thinking_field thinking
+    --policy_thinking_field "$POLICY_THINKING_FIELD"
     --policy_thinking_type enabled
   )
 else
@@ -161,6 +165,12 @@ fi
 
 if [ "$SAVE_RAW_RETRIEVAL_RESPONSE" = "true" ]; then
   ARGS+=(--save_raw_retrieval_response)
+fi
+
+if [ "$RUN_BACKBONE_JUDGE" = "true" ]; then
+  ARGS+=(--run_backbone_judge)
+else
+  ARGS+=(--no-run_backbone_judge)
 fi
 
 PYTHONUNBUFFERED=1 "$PYTHON_BIN" "${ARGS[@]}" "$@" 2>&1 | tee "$RUN_LOG"

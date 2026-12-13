@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "benchmark": "BrowseComp-Plus",
+  "prompt_profile": "multihop_atomic",
+  "subset_manifest": "data/browsecomp_plus/bcplus_200_ids.json",
+  "dataset_file": "data/browsecomp_plus/bcplus_200.jsonl",
+  "output_root": "outputs/browsecomp_plus_glm53_qwen32_pilot_atomic",
+  "retrieval": {
+    "backend": "official_qwen3_embedding_8b",
+    "index_path": "runtime/indexes/qwen3-embedding-8b/corpus.shard*_of_4.pkl",
+    "url": "http://127.0.0.1:8768/search",
+    "search_top_k": 3,
+    "snippet_max_tokens": 512
+  },
+  "budget": {
+    "main_max_rounds": 4,
+    "sub_max_turns": 4,
+    "max_delegated_queries_per_round": 3,
+    "max_search_calls_per_subtask": 4,
+    "max_parallel_search_calls_per_turn": 1,
+    "delegator_max_tokens": 2048,
+    "executor_max_tokens": 2048,
+    "answer_generator_max_tokens": 512
+  },
+  "decoding": {
+    "delegator_temperature": 0.0,
+    "executor_temperature": 0.0,
+    "answer_generator_temperature": 0.0,
+    "seed": 42
+  },
+  "models": {
+    "glm53_flash": {
+      "model": "glm-5.3-flash",
+      "api_url": "https://open.bigmodel.cn/api/paas/v4",
+      "env_file": ".secrets/glm53.env",
+      "api_key_env_var": "API_KEY",
+      "extra_body": {
+        "thinking": {"type": "enabled"},
+        "reasoning_effort": "low"
+      },
+      "api_timeout": 600
+    },
+    "qwen3_32b": {
+      "model": "qwen3-32b",
+      "api_url": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+      "env_file": ".secrets/qwen235.env",
+      "api_key_env_var": "API_KEY",
+      "extra_body": {"enable_thinking": false},
+      "api_timeout": 300
+    },
+    "fixed_answer_generator": {
+      "model": "Qwen3-32B-bm25-3869",
+      "api_url": "http://127.0.0.1:18300/v1",
+      "checkpoint": "/ai/yzx/Models/Qwen3-32B/"
+    }
+  },
+  "configs": {
+    "A": {
+      "delegator": "glm53_flash",
+      "executor": "qwen3_32b",
+      "phase": 0,
+      "description": "Pilot control: GLM-5.3-Flash delegator, Qwen3-32B executor, original atomic prompt"
+    },
+    "B": {
+      "delegator": "qwen3_32b",
+      "executor": "glm53_flash",
+      "phase": 0,
+      "description": "Pilot role swap control"
+    }
+  },
+  "statistics": {
+    "bootstrap_resamples": 10000,
+    "bootstrap_seed": 42,
+    "comparisons": [["A", "B"]]
+  }
+}

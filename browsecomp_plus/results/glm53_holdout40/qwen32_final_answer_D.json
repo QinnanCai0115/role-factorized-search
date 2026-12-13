@@ -1,0 +1,23 @@
+{
+  "output_path": "/ai/cqn/role-factorized-search/outputs/browsecomp_plus_glm53_qwen1p7b_sft_holdout40/predictions_raw/D/qwen32_final.jsonl",
+  "sample_count": 40,
+  "scored_count": 40,
+  "qwen32b_final_em_mean": 0.425,
+  "qwen32b_final_f1_mean": 0.5247467320261439,
+  "qwen32b_final_answer_llm_judge_score_mean": null,
+  "qwen32b_final_answer_llm_judge_scored_count": 0,
+  "original_final_em_mean_on_same_rows": 0.4,
+  "original_final_f1_mean_on_same_rows": 0.4909190995630913,
+  "error_count": 0,
+  "data_source_counts": {
+    "browsecomp_plus": 40
+  },
+  "token_usage_by_stage": {
+    "qwen32b_final_backbone": {
+      "call_count": 40,
+      "input_tokens": 186638,
+      "output_tokens": 562,
+      "total_tokens": 187200
+    }
+  }
+}

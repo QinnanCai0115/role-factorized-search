@@ -1622,7 +1622,7 @@ def process_one(index: int, row: dict[str, Any], args: argparse.Namespace, semap
         final_output = last_policy_output
 
     final_em, final_f1, ground_truth_targets = compute_final_scores(final_answer, ground_truth)
-    if final_answer_source == "backbone":
+    if final_answer_source == "backbone" and bool(getattr(args, "run_backbone_judge", True)):
         backbone_final_answer_llm_judge = judge_backbone_final_answer(
             question=question,
             ground_truth_targets=ground_truth_targets,
@@ -1664,7 +1664,11 @@ def process_one(index: int, row: dict[str, Any], args: argparse.Namespace, semap
             "score": None,
             "is_correct": None,
             "response": "",
-            "error": "final answer was not produced by backbone",
+            "error": (
+                "backbone judge disabled"
+                if final_answer_source == "backbone" and not bool(getattr(args, "run_backbone_judge", True))
+                else "final answer was not produced by backbone"
+            ),
             "usage": {},
             "elapsed_seconds": None,
         }
@@ -1904,6 +1908,12 @@ def parse_args() -> argparse.Namespace:
         default=16,
         help="Max completion tokens for the backbone final-answer LLM judge.",
     )
+    parser.add_argument(
+        "--run_backbone_judge",
+        action=argparse.BooleanOptionalAction,
+        default=True,
+        help="Run the legacy rollout judge; disable when using an official downstream evaluator.",
+    )
     parser.add_argument("--no_proxy", action=argparse.BooleanOptionalAction, default=True)
     parser.add_argument("--retrieval_url", default=DEFAULT_RETRIEVAL_URL)
     parser.add_argument("--topk", type=int, default=3)
@@ -1957,7 +1967,7 @@ def main() -> None:
         args.policy_api_key = args.api_key
     if not args.api_key and not is_local_api_url(args.api_url):
         raise ValueError(f"Missing backbone API key: set {args.api_key_env_var} or pass --api_key.")
-    if not args.backbone_judge_api_key and not is_local_api_url(args.backbone_judge_api_url):
+    if args.run_backbone_judge and not args.backbone_judge_api_key and not is_local_api_url(args.backbone_judge_api_url):
         raise ValueError(
             f"Missing backbone judge API key: set {args.backbone_judge_api_key_env_var}/DEEPSEEK_API_KEY "
             "or pass --backbone_judge_api_key."

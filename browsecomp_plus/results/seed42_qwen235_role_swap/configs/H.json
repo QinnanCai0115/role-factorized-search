@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "config_label": "H",
+  "arm": {
+    "delegator": "qwen3_235b_a22b_thinking_2507",
+    "executor": "qwen3_32b_isolated",
+    "phase": 1,
+    "description": "Main=Qwen3-235B-A22B-Thinking-2507, Sub=Qwen3-32B"
+  },
+  "delegator": {
+    "model": "qwen3-235b-a22b-thinking-2507",
+    "api_url": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+    "env_file": ".secrets/qwen235.env",
+    "api_key_env_var": "API_KEY",
+    "preserve_reasoning_content": true,
+    "api_timeout": 600
+  },
+  "executor": {
+    "model": "Qwen3-32B",
+    "api_url": "http://127.0.0.1:18200/v1",
+    "checkpoint": "/ai/yzx/Models/Qwen3-32B/"
+  },
+  "fixed_answer_generator": {
+    "model": "Qwen3-32B",
+    "api_url": "http://127.0.0.1:18200/v1",
+    "checkpoint": "/ai/yzx/Models/Qwen3-32B/"
+  },
+  "retrieval": {
+    "backend": "official_qwen3_embedding_8b",
+    "index_path": "runtime/indexes/qwen3-embedding-8b/corpus.shard*_of_4.pkl",
+    "url": "http://127.0.0.1:8768/search",
+    "search_top_k": 3,
+    "snippet_max_tokens": 512
+  },
+  "budget": {
+    "main_max_rounds": 4,
+    "sub_max_turns": 4,
+    "max_delegated_queries_per_round": 3,
+    "max_search_calls_per_subtask": 4,
+    "max_parallel_search_calls_per_turn": 1,
+    "delegator_max_tokens": 8192,
+    "executor_max_tokens": 4096,
+    "answer_generator_max_tokens": 512
+  },
+  "decoding": {
+    "delegator_temperature": 0.0,
+    "executor_temperature": 0.2,
+    "answer_generator_temperature": 0.0,
+    "seed": 42
+  },
+  "sample_limit": 200,
+  "subset_manifest": "/ai/cqn/role-factorized-search/data/browsecomp_plus/bcplus_200_ids.json",
+  "subset_manifest_sha256": "705e37633e549266ec53b8df9b331367c96c6fbd65ca85bd455da6a6de0627e3",
+  "matrix": "/ai/cqn/role-factorized-search/browsecomp_plus/configs/experiment_matrix_dense_qwen235_role_swap.json",
+  "matrix_sha256": "e8b382b079a2a91a9452bdcb74b18399b2fce8fa0bfa7ed8538fe3daef06fc3d",
+  "prompt_version": {
+    "path": "verl/utils/two_stage_prompts.py",
+    "sha256": "7346e0b5ddbe041c74aebdd81edb2fc30fbfe011dcbdc160542cfbe703b634fd"
+  },
+  "code_sha256": {
+    "verl/utils/two_stage_prompts.py": "7346e0b5ddbe041c74aebdd81edb2fc30fbfe011dcbdc160542cfbe703b634fd",
+    "scripts/examples/search_r1_like/generate_sft_rollout.py": "6bbddbe85b36a08bc1bdec49f80f6f9107ce19cc52c7c515499af304d8096d1f",
+    "scripts/examples/search_r1_like/rerun_final_backbone_with_qwen32b.py": "4d8896641a0a7322dd8310e33dd9313c0fc7228b0c5faacbda2ea5380ea579ea",
+    "browsecomp_plus/bm25_server.py": "af026eff184a2bfdb6312b88aa7841ac4781303f00aaf9619be4fbd11c31ece7",
+    "browsecomp_plus/dense_server.py": "cb3f9b56c5d5523c69e37e48b5b7bd3ae08733488dfe29329964b7be58216df1",
+    "browsecomp_plus/official_grader.py": "86ac1ab213d3a02ac167ee901e9ea889a19f8067693fc6102a2952631c9dffe7"
+  },
+  "git_commit": "67e1baed1278570b77fdbbe1bd082b3b4085626b",
+  "created_at_utc": "2026-09-30T10:00:25.872650+00:00"
+}

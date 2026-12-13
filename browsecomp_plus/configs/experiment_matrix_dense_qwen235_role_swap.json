@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "benchmark": "BrowseComp-Plus",
+  "subset_manifest": "data/browsecomp_plus/bcplus_200_ids.json",
+  "dataset_file": "data/browsecomp_plus/bcplus_200.jsonl",
+  "output_root": "outputs/browsecomp_plus_200_dense_qwen235_role_swap",
+  "retrieval": {
+    "backend": "official_qwen3_embedding_8b",
+    "index_path": "runtime/indexes/qwen3-embedding-8b/corpus.shard*_of_4.pkl",
+    "url": "http://127.0.0.1:8768/search",
+    "search_top_k": 3,
+    "snippet_max_tokens": 512
+  },
+  "budget": {
+    "main_max_rounds": 4,
+    "sub_max_turns": 4,
+    "max_delegated_queries_per_round": 3,
+    "max_search_calls_per_subtask": 4,
+    "max_parallel_search_calls_per_turn": 1,
+    "delegator_max_tokens": 8192,
+    "executor_max_tokens": 4096,
+    "answer_generator_max_tokens": 512
+  },
+  "decoding": {
+    "delegator_temperature": 0.0,
+    "executor_temperature": 0.2,
+    "answer_generator_temperature": 0.0,
+    "seed": 42
+  },
+  "models": {
+    "qwen3_32b_isolated": {
+      "model": "Qwen3-32B",
+      "api_url": "http://127.0.0.1:18200/v1",
+      "checkpoint": "/ai/yzx/Models/Qwen3-32B/"
+    },
+    "qwen3_235b_a22b_thinking_2507": {
+      "model": "qwen3-235b-a22b-thinking-2507",
+      "api_url": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+      "env_file": ".secrets/qwen235.env",
+      "api_key_env_var": "API_KEY",
+      "preserve_reasoning_content": true,
+      "api_timeout": 600
+    },
+    "fixed_answer_generator": {
+      "model": "Qwen3-32B",
+      "api_url": "http://127.0.0.1:18200/v1",
+      "checkpoint": "/ai/yzx/Models/Qwen3-32B/"
+    }
+  },
+  "configs": {
+    "G": {
+      "delegator": "qwen3_32b_isolated",
+      "executor": "qwen3_235b_a22b_thinking_2507",
+      "phase": 1,
+      "description": "Main=Qwen3-32B, Sub=Qwen3-235B-A22B-Thinking-2507"
+    },
+    "H": {
+      "delegator": "qwen3_235b_a22b_thinking_2507",
+      "executor": "qwen3_32b_isolated",
+      "phase": 1,
+      "description": "Main=Qwen3-235B-A22B-Thinking-2507, Sub=Qwen3-32B"
+    }
+  },
+  "statistics": {
+    "bootstrap_resamples": 10000,
+    "bootstrap_seed": 42,
+    "comparisons": [["G", "H"]]
+  }
+}

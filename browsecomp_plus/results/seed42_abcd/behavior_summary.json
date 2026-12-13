@@ -1,0 +1,84 @@
+{
+  "benchmark": "BrowseComp-Plus",
+  "subset_size": 200,
+  "configs": {
+    "B": {
+      "sample_count": 200,
+      "retry_rate": 0.825,
+      "successful_retry_rate_among_retries": 0.10303030303030303,
+      "unnecessary_retry_rate_among_retries": 0.05454545454545454,
+      "answer_recovery_after_retry": null,
+      "answer_recovery_note": "Unavailable: traces do not contain independently judged pre-retry answers.",
+      "by_search_depth": {
+        ">=4 searches": {
+          "count": 102,
+          "official_score_percent": 2.941176470588235
+        },
+        "0 searches": {
+          "count": 12,
+          "official_score_percent": 0.0
+        },
+        "2–3 searches": {
+          "count": 63,
+          "official_score_percent": 4.761904761904762
+        },
+        "1 search": {
+          "count": 23,
+          "official_score_percent": 0.0
+        }
+      }
+    },
+    "D": {
+      "sample_count": 200,
+      "retry_rate": 0.91,
+      "successful_retry_rate_among_retries": 0.18681318681318682,
+      "unnecessary_retry_rate_among_retries": 0.06593406593406594,
+      "answer_recovery_after_retry": null,
+      "answer_recovery_note": "Unavailable: traces do not contain independently judged pre-retry answers.",
+      "by_search_depth": {
+        ">=4 searches": {
+          "count": 152,
+          "official_score_percent": 3.9473684210526314
+        },
+        "0 searches": {
+          "count": 12,
+          "official_score_percent": 0.0
+        },
+        "2–3 searches": {
+          "count": 30,
+          "official_score_percent": 6.666666666666667
+        },
+        "1 search": {
+          "count": 6,
+          "official_score_percent": 16.666666666666664
+        }
+      }
+    }
+  },
+  "executor_comparison": {
+    "definition": "D-B score difference grouped by B's observed search-depth bin",
+    "by_baseline_depth": {
+      ">=4 searches": {
+        "count": 102,
+        "delta_points": 1.9607843137254901
+      },
+      "0 searches": {
+        "count": 12,
+        "delta_points": 8.333333333333332
+      },
+      "2–3 searches": {
+        "count": 63,
+        "delta_points": 0.0
+      },
+      "1 search": {
+        "count": 23,
+        "delta_points": 0.0
+      }
+    }
+  },
+  "definitions": {
+    "first_retrieval_sufficient": "first retrieval returned at least one official evidence qrel document",
+    "successful_retry": "a later retrieval added at least one new official evidence qrel document",
+    "unnecessary_retry": "first retrieval hit evidence and later retrievals added no new evidence qrel document"
+  }
+}

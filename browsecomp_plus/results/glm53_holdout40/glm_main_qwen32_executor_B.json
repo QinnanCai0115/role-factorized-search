@@ -1,0 +1,97 @@
+{
+  "trace_path": "/ai/cqn/role-factorized-search/outputs/browsecomp_plus_glm53_qwen32_holdout40/trajectories/B/orchestrator_traces.jsonl",
+  "sample_count": 40,
+  "scored_count": 40,
+  "final_em_mean": 0.15,
+  "final_f1_mean": 0.20543606612685558,
+  "backbone_final_answer_llm_judge_score_mean": null,
+  "backbone_final_answer_llm_judge_scored_count": 0,
+  "policy_round_count_mean": 10.375,
+  "elapsed_seconds_mean": 44.70463515,
+  "error_count": 0,
+  "final_answer_source_counts": {
+    "backbone": 40
+  },
+  "token_usage_by_stage": {
+    "backbone": {
+      "call_count": 177,
+      "by_model": {
+        "Qwen3-32B": {
+          "call_count": 177,
+          "prompt_tokens": 404554,
+          "total_tokens": 419038,
+          "completion_tokens": 14484,
+          "input_tokens": 404554,
+          "output_tokens": 14484
+        }
+      },
+      "prompt_tokens": 404554,
+      "total_tokens": 419038,
+      "completion_tokens": 14484,
+      "input_tokens": 404554,
+      "output_tokens": 14484
+    },
+    "policy": {
+      "call_count": 830,
+      "by_model": {
+        "glm-5.3-flash": {
+          "call_count": 830,
+          "completion_tokens": 111241,
+          "completion_tokens_details.reasoning_tokens": 42304,
+          "prompt_tokens": 1126960,
+          "prompt_tokens_details.cached_tokens": 424128,
+          "total_tokens": 1238201,
+          "input_tokens": 1126960,
+          "output_tokens": 111241
+        }
+      },
+      "completion_tokens": 111241,
+      "completion_tokens_details.reasoning_tokens": 42304,
+      "prompt_tokens": 1126960,
+      "prompt_tokens_details.cached_tokens": 424128,
+      "total_tokens": 1238201,
+      "input_tokens": 1126960,
+      "output_tokens": 111241
+    }
+  },
+  "main_agent_token_usage": {
+    "call_count": 177,
+    "by_model": {
+      "Qwen3-32B": {
+        "call_count": 177,
+        "prompt_tokens": 404554,
+        "total_tokens": 419038,
+        "completion_tokens": 14484,
+        "input_tokens": 404554,
+        "output_tokens": 14484
+      }
+    },
+    "prompt_tokens": 404554,
+    "total_tokens": 419038,
+    "completion_tokens": 14484,
+    "input_tokens": 404554,
+    "output_tokens": 14484
+  },
+  "subagent_token_usage": {
+    "call_count": 830,
+    "by_model": {
+      "glm-5.3-flash": {
+        "call_count": 830,
+        "completion_tokens": 111241,
+        "completion_tokens_details.reasoning_tokens": 42304,
+        "prompt_tokens": 1126960,
+        "prompt_tokens_details.cached_tokens": 424128,
+        "total_tokens": 1238201,
+        "input_tokens": 1126960,
+        "output_tokens": 111241
+      }
+    },
+    "completion_tokens": 111241,
+    "completion_tokens_details.reasoning_tokens": 42304,
+    "prompt_tokens": 1126960,
+    "prompt_tokens_details.cached_tokens": 424128,
+    "total_tokens": 1238201,
+    "input_tokens": 1126960,
+    "output_tokens": 111241
+  }
+}

@@ -40,3 +40,11 @@ data/deepseek_policy_sft_rollouts/
 data/qwen3_policy_sft_rollouts/
 data/direct_search_budget_matched/
 data/deepseek_baseline/
+
+# BrowseComp-Plus official source/assets and decrypted benchmark text.
+# Recreate them with browsecomp_plus/setup_official_assets.sh and
+# browsecomp_plus/prepare_dataset.py. Commit only the ID-only subset manifest.
+external/
+runtime/
+data/browsecomp_plus/*
+!data/browsecomp_plus/bcplus_200_ids.json
