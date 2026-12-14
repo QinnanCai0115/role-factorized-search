@@ -1,0 +1,7 @@
+# Preserve the exact byte-level versions identified by BrowseComp run manifests.
+verl/utils/two_stage_prompts.py -text
+scripts/examples/search_r1_like/generate_sft_rollout.py -text
+scripts/examples/search_r1_like/rerun_final_backbone_with_qwen32b.py -text
+browsecomp_plus/bm25_server.py -text
+browsecomp_plus/dense_server.py -text
+browsecomp_plus/official_grader.py -text

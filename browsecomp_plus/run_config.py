@@ -37,6 +37,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--matrix", type=Path, default=PROJECT_ROOT / "browsecomp_plus/configs/experiment_matrix.json")
     parser.add_argument("--stage", choices=("rollout", "answer", "export", "all"), default="all")
     parser.add_argument("--limit", type=int)
+    parser.add_argument("--offset", type=int, default=0)
     parser.add_argument("--workers", type=int, default=8)
     parser.add_argument("--python", default=sys.executable)
     parser.add_argument("--bash", default="bash")
@@ -120,8 +121,11 @@ def main() -> int:
         )
     subset_size = int(json.loads(manifest.read_text(encoding="utf-8"))["subset_size"])
     limit = subset_size if args.limit is None else int(args.limit)
-    if limit <= 0 or limit > subset_size:
-        raise ValueError(f"--limit must be within [1, {subset_size}]")
+    offset = int(args.offset)
+    if offset < 0 or offset >= subset_size:
+        raise ValueError(f"--offset must be within [0, {subset_size - 1}]")
+    if limit <= 0 or offset + limit > subset_size:
+        raise ValueError(f"--offset + --limit must not exceed {subset_size}")
 
     invocation_time = datetime.now(timezone.utc).isoformat()
     snapshot = {
@@ -135,6 +139,7 @@ def main() -> int:
         "budget": budget,
         "decoding": decoding,
         "sample_limit": limit,
+        "sample_offset": offset,
         "subset_manifest": str(manifest),
         "subset_manifest_sha256": sha256_file(manifest),
         "matrix": str(matrix_path),
@@ -174,6 +179,7 @@ def main() -> int:
                 "config_label": args.config,
                 "stage": args.stage,
                 "sample_limit": limit,
+                "sample_offset": offset,
                 "workers": args.workers,
                 "matrix_sha256": snapshot["matrix_sha256"],
                 "subset_manifest_sha256": snapshot["subset_manifest_sha256"],
@@ -210,12 +216,13 @@ def main() -> int:
                 "POLICY_MODEL": str(executor["model"]),
                 "POLICY_ENABLE_THINKING": "true" if executor.get("enable_thinking") else "false",
                 "POLICY_THINKING_FIELD": str(executor.get("thinking_field") or "thinking"),
+                "POLICY_EXTRA_BODY_JSON": json.dumps(executor.get("extra_body") or {}),
                 "POLICY_PRESERVE_REASONING_CONTENT": (
                     "true" if executor.get("preserve_reasoning_content") else "false"
                 ),
                 "RUN_BACKBONE_JUDGE": "false",
                 "VAL_MAX_SAMPLES": str(limit),
-                "VAL_OFFSET": "0",
+                "VAL_OFFSET": str(offset),
                 "NUM_WORKERS": str(args.workers),
                 "MAX_ORCHESTRATOR_ROUNDS": str(budget["main_max_rounds"]),
                 "MAX_ASSISTANT_TURNS": str(budget["sub_max_turns"]),
@@ -223,11 +230,14 @@ def main() -> int:
                 "MAX_PARALLEL_POLICY_QUERIES": str(budget["max_delegated_queries_per_round"]),
                 "MAX_PARALLEL_CALLS": str(budget["max_parallel_search_calls_per_turn"]),
                 "RETRIEVAL_URL": str(retrieval["url"]),
+                "RETRIEVAL_SNIPPET_MAX_CHARS": str(int(retrieval.get("snippet_max_tokens", 0)) * 4),
                 "TOPK": str(retrieval["search_top_k"]),
                 "POLICY_TEMPERATURE": str(decoding["executor_temperature"]),
                 "BACKBONE_TEMPERATURE": str(decoding["delegator_temperature"]),
+                "BACKBONE_EXTRA_BODY_JSON": json.dumps(delegator.get("extra_body") or {}),
                 "POLICY_MAX_TOKENS": str(budget["executor_max_tokens"]),
                 "BACKBONE_MAX_TOKENS": str(budget["delegator_max_tokens"]),
+                "TWO_STAGE_PROMPT_PROFILE": str(matrix.get("prompt_profile") or "multihop_atomic"),
                 "API_TIMEOUT": str(max(int(delegator.get("api_timeout", 180)), int(executor.get("api_timeout", 180)))),
                 "RESUME": "true",
                 "PYTHON_BIN": args.python,
@@ -249,6 +259,12 @@ def main() -> int:
             str(answer_generator["api_url"]),
             "--model",
             str(answer_generator["model"]),
+            "--env-file",
+            str(answer_generator.get("env_file") or ""),
+            "--api-key-env-var",
+            str(answer_generator.get("api_key_env_var") or "ANSWER_API_KEY"),
+            "--extra-body-json",
+            json.dumps(answer_generator.get("extra_body") or {}),
             "--temperature",
             str(decoding["answer_generator_temperature"]),
             "--max-tokens",
@@ -279,6 +295,8 @@ def main() -> int:
             str(snapshot_path),
             "--limit",
             str(limit),
+            "--offset",
+            str(offset),
         ]
         if args.overwrite_export:
             command.append("--overwrite")

@@ -57,13 +57,20 @@ normalized exact match (EM) and token F1; they were not scored by the official
 BrowseComp-Plus judge, so they are exploratory and should not be compared
 directly with the official-score tables above.
 
+These configs set `prompt_profile` to `browsecomp_delegation`. The runner passes
+that value as `TWO_STAGE_PROMPT_PROFILE`, and the shared prompt module selects
+the corresponding BrowseComp delegation prompt. The checked-in runner and
+prompt source match the SHA-256 fingerprints retained in the resolved run
+config.
+
 | Config | Main / delegator | Sub / executor | Samples | Trajectory EM | Trajectory F1 | Fixed Qwen3-32B final EM | Fixed final F1 |
 |---|---|---|---:|---:|---:|---:|---:|
 | B | Qwen3-32B | GLM-5.3-Flash | 40 | 15.0% | 20.54% | — | — |
 | C | GLM-5.3-Flash | GLM-5.3-Flash | 40 | 42.5% | 49.58% | — | — |
 | D | GLM-5.3-Flash | Qwen3-1.7B-SFT | 40 | 40.0% | 49.09% | 42.5% | 52.47% |
 
-The retained summaries and A/C resolved configurations are under
+The retained summaries and A/C resolved configurations, including
+`resolved_config_A.json`, are under
 [`glm53_holdout40/`](results/glm53_holdout40/). These holdout scores are
 exploratory and do not have paired official-judge estimates.
 

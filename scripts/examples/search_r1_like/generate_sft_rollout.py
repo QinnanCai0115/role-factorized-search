@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import argparse
 import ast
+import importlib.util
 import json
 import os
 import re
@@ -30,16 +31,24 @@ from uuid import uuid4
 
 import requests
 
-from verl.utils.two_stage_prompts import (
-    BACKBONE_SYSTEM_PROMPT as SHARED_BACKBONE_SYSTEM_PROMPT,
-    POLICY_SYSTEM_PROMPT as SHARED_POLICY_SYSTEM_PROMPT,
-    build_final_backbone_message as shared_build_final_backbone_message,
-    build_final_policy_turn_message as shared_build_final_policy_turn_message,
-    build_initial_backbone_messages as shared_build_initial_backbone_messages,
-    build_next_backbone_message as shared_build_next_backbone_message,
-    build_policy_correction_message as shared_build_policy_correction_message,
-    build_policy_failure_backbone_message as shared_build_policy_failure_backbone_message,
-)
+# Load the prompt helpers directly so this API-only runner does not import
+# ``verl.__init__`` and therefore does not require the training-only stack
+# (tensordict/Ray/etc.).
+_PROMPTS_PATH = Path(__file__).resolve().parents[3] / "verl" / "utils" / "two_stage_prompts.py"
+_PROMPTS_SPEC = importlib.util.spec_from_file_location("two_stage_prompts_standalone", _PROMPTS_PATH)
+if _PROMPTS_SPEC is None or _PROMPTS_SPEC.loader is None:
+    raise ImportError(f"could not load prompt helpers from {_PROMPTS_PATH}")
+_PROMPTS = importlib.util.module_from_spec(_PROMPTS_SPEC)
+_PROMPTS_SPEC.loader.exec_module(_PROMPTS)
+
+SHARED_BACKBONE_SYSTEM_PROMPT = _PROMPTS.BACKBONE_SYSTEM_PROMPT
+SHARED_POLICY_SYSTEM_PROMPT = _PROMPTS.POLICY_SYSTEM_PROMPT
+shared_build_final_backbone_message = _PROMPTS.build_final_backbone_message
+shared_build_final_policy_turn_message = _PROMPTS.build_final_policy_turn_message
+shared_build_initial_backbone_messages = _PROMPTS.build_initial_backbone_messages
+shared_build_next_backbone_message = _PROMPTS.build_next_backbone_message
+shared_build_policy_correction_message = _PROMPTS.build_policy_correction_message
+shared_build_policy_failure_backbone_message = _PROMPTS.build_policy_failure_backbone_message
 
 
 DEFAULT_API_URL = "http://127.0.0.1:8000/v1"
@@ -286,6 +295,41 @@ def resolve_api_key(explicit_key: str, env_var: str, fallback_env_vars: tuple[st
         if candidate and os.environ.get(candidate):
             return os.environ[candidate]
     return ""
+
+
+def resolve_api_key_from_env_file(
+    explicit_key: str,
+    env_file: str,
+    env_var: str,
+    fallback_env_vars: tuple[str, ...] = (),
+) -> str:
+    """Resolve a role-specific key without collisions between .env files.
+
+    Several providers conventionally name their credential API_KEY. Reading all
+    files into one process environment makes the first provider's key silently
+    win. Prefer the value from the file assigned to this role, then fall back to
+    the process environment for backwards compatibility.
+    """
+    key = str(explicit_key or "").strip()
+    if key:
+        return key
+    values: dict[str, str] = {}
+    if env_file and os.path.exists(env_file):
+        with open(env_file, "r", encoding="utf-8") as handle:
+            for raw_line in handle:
+                line = raw_line.strip()
+                if not line or line.startswith("#"):
+                    continue
+                if line.startswith("export "):
+                    line = line[len("export ") :].strip()
+                if "=" not in line:
+                    continue
+                name, value = line.split("=", 1)
+                values[name.strip()] = os.path.expandvars(value.strip().strip("'\""))
+    for candidate in (str(env_var or "").strip(), *fallback_env_vars):
+        if candidate and values.get(candidate):
+            return values[candidate]
+    return resolve_api_key("", env_var, fallback_env_vars)
 
 
 def is_local_api_url(api_url: str) -> bool:
@@ -759,9 +803,18 @@ def parse_search_tool_calls(text: str) -> list[dict[str, Any]]:
 
 def parse_backbone_search(text: str) -> Optional[str]:
     matches = list(re.finditer(r"<search>\s*(.*?)\s*</search>", text or "", flags=re.DOTALL | re.IGNORECASE))
-    if not matches:
+    if matches:
+        query = matches[-1].group(1).strip()
+        return query or None
+
+    # Some OpenAI-compatible reasoning endpoints occasionally omit only the
+    # closing XML tag while still returning a complete JSON list. Recover the
+    # payload after the final opening tag; downstream parsing still requires a
+    # valid non-empty query/list, so arbitrary prose is not accepted here.
+    openings = list(re.finditer(r"<search>\s*", text or "", flags=re.IGNORECASE))
+    if not openings:
         return None
-    query = matches[-1].group(1).strip()
+    query = (text or "")[openings[-1].end() :].strip()
     return query or None
 
 
@@ -959,6 +1012,7 @@ def run_search_tool(
     semaphore: Optional[threading.BoundedSemaphore],
     no_proxy: bool,
     save_raw_retrieval_response: bool,
+    snippet_max_chars: int,
 ) -> tuple[str, dict[str, Any]]:
     if semaphore is None:
         docs, error, raw_response = call_retrieval_service(
@@ -977,6 +1031,17 @@ def run_search_tool(
                 timeout=timeout,
                 no_proxy=no_proxy,
             )
+    if snippet_max_chars > 0:
+        for doc in docs:
+            title = str(doc.get("title") or "")
+            if len(title) > 512:
+                doc["title"] = title[:512].rstrip() + " [truncated]"
+            snippet = str(doc.get("snippet") or "")
+            if len(snippet) > snippet_max_chars:
+                doc["snippet"] = snippet[:snippet_max_chars].rstrip() + "\n[truncated]"
+            url = str(doc.get("url") or "")
+            if len(url) > 512:
+                doc["url"] = url[:512]
     status = "error" if error else "success"
     payload = {"query": query, "status": status, "docs": docs}
     if error:
@@ -1190,6 +1255,7 @@ def run_policy_tool_loop(
                         semaphore=semaphore,
                         no_proxy=args.no_proxy,
                         save_raw_retrieval_response=args.save_raw_retrieval_response,
+                        snippet_max_chars=args.retrieval_snippet_max_chars,
                     )
                     tool_elapsed_seconds = round_seconds(time.perf_counter() - tool_started_at)
                     messages.append({"role": "tool", "name": "search_subagent", "content": tool_text})
@@ -1423,6 +1489,7 @@ def process_one(index: int, row: dict[str, Any], args: argparse.Namespace, semap
                 temperature=args.backbone_temperature,
                 max_tokens=args.backbone_max_tokens,
                 no_proxy=args.no_proxy,
+                extra_body=args.backbone_extra_body,
                 retry_on_empty_content=True,
             )
             backbone_elapsed_seconds = round_seconds(time.perf_counter() - backbone_started_at)
@@ -1903,6 +1970,11 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--backbone_temperature", type=float, default=0.0)
     parser.add_argument("--backbone_max_tokens", type=int, default=8192)
     parser.add_argument(
+        "--backbone_extra_body_json",
+        default="",
+        help="Optional JSON object merged into each backbone chat-completion request.",
+    )
+    parser.add_argument(
         "--backbone_judge_max_tokens",
         type=int,
         default=16,
@@ -1919,6 +1991,12 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--topk", type=int, default=3)
     parser.add_argument("--retrieval_timeout", type=int, default=180)
     parser.add_argument("--retrieval_max_concurrent", type=int, default=64)
+    parser.add_argument(
+        "--retrieval_snippet_max_chars",
+        type=int,
+        default=0,
+        help="Deterministically cap each retrieved snippet before it enters an executor prompt; 0 disables.",
+    )
     parser.add_argument("--save_raw_retrieval_response", action="store_true")
     parser.add_argument("--max_orchestrator_rounds", type=int, default=4)
     parser.add_argument("--max_assistant_turns", type=int, default=3)
@@ -1946,20 +2024,31 @@ def parse_args() -> argparse.Namespace:
 
 def main() -> None:
     args = parse_args()
+    args.backbone_extra_body = parse_json_object(
+        args.backbone_extra_body_json,
+        field_name="--backbone_extra_body_json",
+    )
     load_env_file(args.env_file)
     load_env_file(args.policy_env_file)
     load_env_file(args.backbone_judge_env_file)
     if not args.policy_model:
         args.policy_model = args.model
     args.model = args.policy_model
-    args.api_key = resolve_api_key(args.api_key, args.api_key_env_var, ("DEEPSEEK_API_KEY",))
-    args.backbone_judge_api_key = resolve_api_key(
+    args.api_key = resolve_api_key_from_env_file(
+        args.api_key,
+        args.env_file,
+        args.api_key_env_var,
+        ("DEEPSEEK_API_KEY",),
+    )
+    args.backbone_judge_api_key = resolve_api_key_from_env_file(
         args.backbone_judge_api_key,
+        args.backbone_judge_env_file,
         args.backbone_judge_api_key_env_var,
         ("DEEPSEEK_API_KEY", "BACKBONE_API_KEY"),
     )
-    args.policy_api_key = resolve_api_key(
+    args.policy_api_key = resolve_api_key_from_env_file(
         args.policy_api_key,
+        args.policy_env_file,
         args.policy_api_key_env_var,
         ("ZAI_API_KEY", "ZHIPUAI_API_KEY", "BIGMODEL_API_KEY"),
     )

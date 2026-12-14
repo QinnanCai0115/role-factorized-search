@@ -24,7 +24,7 @@ Judge whether the following [response] to [question] is correct or not based on 
 
 Your judgement must be in the format and criteria specified below:
 
-extracted_final_answer: The final exact answer extracted from the [response].
+extracted_final_answer: The final exact answer extracted from the [response]. 
 
 [correct_answer]: Repeat the [correct_answer] given above.
 
@@ -149,3 +149,4 @@ def citation_metrics(cited_docids: list[str], relevant_docids: list[str]) -> dic
         "precision": len(overlap) / len(cited_docids) if cited_docids else 0.0,
         "recall": len(overlap) / len(relevant_docids) if relevant_docids else 0.0,
     }
+
